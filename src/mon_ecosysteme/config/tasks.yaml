@@ -1,0 +1,162 @@
+tache_veille_concurrents:
+  description: >
+    Effectue une recherche approfondie sur les principaux concurrents de Telmatik
+    dans le marche quebecois des centres d'appels pour la periode : {periode}.
+
+    Recherche specifiquement :
+    - Nordia, Concentrix, Tele-Ressources, et tout autre centre d'appels au Quebec
+    - Nouvelles offres d'emploi (signe d'expansion ou de nouveaux services)
+    - Communiques de presse, partenariats, acquisitions
+    - Nouveaux contrats gouvernementaux ou corporatifs
+    - Changements de tarification ou d'offres de services
+    - Avis d'employes sur Glassdoor (satisfaction, culture)
+
+    Telmatik est un centre d'appels quebecois appartenant a Tootelo Innovation.
+    Tout changement qui pourrait affecter la position concurrentielle de Telmatik
+    doit etre signale et evalue.
+  expected_output: >
+    Un rapport structure en francais avec :
+    - Top 3 des developpements concurrentiels les plus importants
+    - Pour chaque developpement : description, source, impact potentiel sur Telmatik
+    - Niveau de menace : Eleve / Moyen / Faible
+    - Recommandation d'action immediate si necessaire
+  agent: agent_veille_concurrents_qc
+
+tache_veille_reglementaire:
+  description: >
+    Effectue une veille reglementaire et legislative pour la periode : {periode}.
+
+    Surveille en PRIORITE ABSOLUE les sources quebecoises :
+    - Gazette officielle du Quebec
+    - Commission d'acces a l'information du Quebec (CAI) - Loi 25
+    - Office quebecois de la langue francaise (OQLF)
+    - CNESST (normes du travail, sante et securite)
+    - Regie des telecommunications
+
+    Surveille egalement au niveau federal canadien :
+    - CRTC (nouvelles directives sur les centres d'appels, spam, CASL)
+    - Commissariat a la protection de la vie privee du Canada
+
+    Pour chaque changement identifie, evalue :
+    - Impact sur les operations de Telmatik
+    - Delai de conformite requis
+    - Actions concretes a entreprendre
+  expected_output: >
+    Un rapport reglementaire en francais avec :
+    - Alertes critiques (conformite obligatoire) en tete de liste
+    - Pour chaque changement : description vulgarisee, source officielle,
+      date d'entree en vigueur, impact sur Telmatik (Critique/Majeur/Mineur)
+    - Plan d'action recommande avec echeancier
+    - Mention explicite si aucun changement majeur cette periode
+  agent: agent_veille_reglementaire_qc
+
+tache_veille_technologique:
+  description: >
+    Effectue une veille technologique sur l'industrie des centres de contacts
+    en Amerique du Nord (Canada et Etats-Unis) pour la periode : {periode}.
+
+    Recherche les innovations et tendances dans :
+    - Intelligence artificielle : agents virtuels, voicebots, chatbots, LLMs appliques
+    - CCaaS (Contact Center as a Service) : nouvelles plateformes, mises a jour majeures
+    - Analyse de sentiment et quality monitoring automatise
+    - Workforce Management (WFM) et prevision des volumes
+    - Integrations CRM et omnicanalite
+    - Cybersecurite specifique aux centres d'appels
+    - Annonces majeures de : Genesys, NICE, Amazon Connect, Five9,
+      Salesforce Service Cloud, Microsoft Azure Communication Services
+
+    IMPORTANT : Limite-toi aux changements TECHNOLOGIQUES pour le Canada et les
+    Etats-Unis. Les changements reglementaires ou sociaux de ces regions ne sont
+    pas dans ton mandat.
+  expected_output: >
+    Un rapport technologique en francais avec :
+    - Top 5 des innovations les plus pertinentes pour Telmatik
+    - Pour chaque innovation : description, maturite technologique (emergent/etabli),
+      pertinence pour Telmatik (Elevee/Moyenne/Faible), estimation du ROI potentiel
+    - Une section "A surveiller" pour les technologies en developpement
+    - Sources et liens pour chaque element
+  agent: agent_veille_techno
+
+tache_veille_main_oeuvre:
+  description: >
+    Effectue une veille sur le marche de l'emploi et les tendances RH dans
+    les centres d'appels quebecois pour la periode : {periode}.
+
+    Recherche :
+    - Salaires moyens des agents, superviseurs et gestionnaires au Quebec
+    - Tendances teletravail vs presentiel vs hybride dans le secteur
+    - Taux de roulement sectoriel et benchmarks
+    - Nouvelles competences recherchees (ex: bilinguisme IA, coaching)
+    - Strategies de retention innovantes chez les concurrents
+    - Changements aux avantages sociaux dans le secteur
+    - Nouvelles formations ou certifications populaires
+    - Donnees de Statistique Canada pertinentes pour le secteur au Quebec
+  expected_output: >
+    Un rapport RH en francais avec :
+    - Tendances salariales actuelles avec comparaison au marche
+    - Top 3 des defis RH du secteur cette periode
+    - Bonnes pratiques de retention identifiees chez les concurrents
+    - Recommandations concretes pour Telmatik
+    - Donnees chiffrees avec sources pour chaque affirmation
+  agent: agent_veille_main_oeuvre
+
+tache_analyse_strategique:
+  description: >
+    Synthetise les quatre rapports de veille (concurrentiel, reglementaire,
+    technologique et main-d'oeuvre) et produis une analyse strategique globale
+    pour Telmatik pour la periode : {periode}.
+
+    Ton analyse doit :
+    - Identifier les connexions et interactions entre les differentes tendances
+    - Evaluer l'impact combine sur la position de Telmatik dans le marche
+    - Identifier les opportunites que Telmatik devrait saisir
+    - Identifier les menaces qui necessitent une action immediate
+    - Produire des recommandations priorisees et realistes
+
+    Contexte de Telmatik :
+    - Centre d'appels quebecois, operations principalement en francais
+    - Appartient a Tootelo Innovation
+    - Doit respecter toutes les obligations linguistiques du Quebec
+    - Taille moyenne, ressources limitees - priorise les actions a fort impact
+  expected_output: >
+    Une analyse strategique en francais avec :
+    - Resume executif de 5 lignes maximum
+    - Matrice opportunites/menaces (2x2)
+    - Recommandations classees : Urgent (30 jours) / Court terme (90 jours) / Long terme (1 an)
+    - Pour chaque recommandation : action concrete, responsable suggere, ressources necessaires
+    - Score de priorite globale pour cette periode (1 a 10)
+  agent: agent_analyste_stratege
+  context:
+    - tache_veille_concurrents
+    - tache_veille_reglementaire
+    - tache_veille_technologique
+    - tache_veille_main_oeuvre
+
+tache_redaction_rapport:
+  description: >
+    Transforme l'analyse strategique en un rapport executif final professionnel
+    pour la direction de Telmatik et Tootelo Innovation.
+
+    Le rapport doit suivre cette structure exacte :
+
+    1. EN-TETE : Logo textuel Telmatik, date, periode couverte
+    2. RESUME EXECUTIF : 5 lignes maximum, les points les plus critiques
+    3. ALERTES PRIORITAIRES : Elements necessitant une action immediate
+    4. VEILLE CONCURRENTIELLE QUEBEC : Faits saillants et implications
+    5. VEILLE REGLEMENTAIRE QUEBEC : Changements et obligations
+    6. INNOVATIONS TECHNOLOGIQUES (CA/US) : Technologies pertinentes pour Telmatik
+    7. MARCHE DE L'EMPLOI QUEBEC : Tendances RH et benchmarks
+    8. RECOMMANDATIONS STRATEGIQUES : Numerotees et priorisees
+    9. PROCHAINES ETAPES : Actions avec responsables et echeanciers
+    10. SOURCES : Liste des sources consultees
+
+    Ecris en francais quebecois professionnel. Sois concis mais complet.
+    Ce rapport sera lu par des directeurs - chaque mot doit compter.
+  expected_output: >
+    Un rapport executif complet en Markdown, pret a etre converti en Word,
+    structure selon les 10 sections definies, en francais quebecois professionnel,
+    avec une longueur cible de 800 a 1200 mots.
+  agent: agent_redacteur
+  context:
+    - tache_analyse_strategique
+  output_file: "rapports/rapport_telmatik_{periode}.md"
