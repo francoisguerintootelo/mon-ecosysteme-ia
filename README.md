@@ -37,7 +37,7 @@ $ crewai run
 
 This command initializes the mon_ecosysteme Crew, assembling the agents and assigning them tasks as defined in your configuration.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+This example, unmodified, will run to create a `report.md` file with the output of a research on LLMs in the root folder.
 
 ## Understanding Your Crew
 
@@ -47,7 +47,7 @@ The mon_ecosysteme Crew is composed of multiple AI agents, each with unique role
 
 For support, questions, or feedback regarding the MonEcosysteme Crew or crewAI.
 - Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
+- Reach out to us through our [GitHub repository](https://github.com/crewAIInc/crewAI)
 - [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
 - [Chat with our docs](https://chatg.pt/DWjSBZn)
 
